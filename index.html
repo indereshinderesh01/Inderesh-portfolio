@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>inderesh.m• Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg: #0b0b10;
+      --card: rgba(255,255,255,0.9);
+      --card-border: rgba(0,0,0,0.06);
+      --muted: #6b7280; /* gray-500 */
+      --primary: #ef4444; /* red-500 */
+      --primary-600: #dc2626; /* red-600 */
+      --pill-bg: #fee2e2; /* red-100 */
+      --surface: rgba(255,255,255,0.75);
+      --shadow: 0 10px 30px rgba(0,0,0,0.15);
+      --radius-xl: 22px;
+    }
+
+    *{ box-sizing: border-box }
+    html{ scroll-behavior: smooth }
+    body{
+      margin:0;
+      font-family: 'Inter', system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+      color: #111827;
+      background: var(--bg);
+      min-height: 100vh;
+      line-height: 1.6;
+    }
+
+    /* Background flower image with soft overlay */
+    .hero-bg{
+      position: fixed;
+      inset: 0;
+      background-image: url('mk.jpg'); /* any flower */
+      background-size: cover;
+      background-position: center;
+      filter: brightness(0.65) saturate(1.1);
+      z-index: -2;
+    }
+    .hero-overlay{
+      position: fixed;
+      inset: 0;
+      background: radial-gradient(1200px 600px at 20% 10%, rgba(255,255,255,0.25), transparent 60%),
+                  radial-gradient(1200px 600px at 90% 20%, rgba(255,255,255,0.15), transparent 65%),
+                  linear-gradient(to bottom, rgba(255,255,255,0.3), rgba(255,255,255,0.55));
+      z-index: -1;
+    }
+
+    .container{
+      max-width: 980px;
+      margin: 48px auto;
+      padding: 0 24px 80px;
+    }
+
+    .profile-card{
+      background: var(--surface);
+      backdrop-filter: blur(10px);
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius-xl);
+      padding: 24px;
+      box-shadow: var(--shadow);
+    }
+
+    .top{
+      display: grid;
+      grid-template-columns: 80px 1fr;
+      gap: 16px;
+      align-items: center;
+    }
+
+    .avatar{
+      width: 80px; height: 80px; border-radius: 999px; overflow: hidden; border: 3px solid white;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.15);
+    }
+    .avatar img{ width:100%; height:100%; object-fit: cover }
+
+    h1{ margin: 0; font-size: 28px; letter-spacing: -0.01em }
+    .subtitle{ margin-top: 2px; color: #374151; font-weight: 500 }
+
+    .pills{
+      display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px;
+    }
+    .pill{
+      appearance: none; border: 0; cursor: pointer;
+      padding: 10px 14px; border-radius: 999px; font-weight: 600; font-size: 14px;
+      background: white; color: #111827; border: 1px solid var(--card-border);
+      transition: transform .06s ease, background-color .2s ease;
+    }
+    .pill:hover{ transform: translateY(-1px) }
+    .pill.active, .pill:focus-visible{ outline: none; background: var(--pill-bg); border-color: #fecaca }
+
+    /* Section card */
+    section.card{
+      margin-top: 22px; background: var(--card); border: 1px solid var(--card-border);
+      border-radius: var(--radius-xl); box-shadow: var(--shadow); padding: 22px 20px;
+    }
+    section.card h2{ margin: 0 0 14px; font-size: 20px }
+
+    /* Bio table */
+    .bio-grid{
+      display: grid; grid-template-columns: 1fr 1fr; gap: 16px 24px;
+    }
+    .bio-row{ display: contents }
+    .bio-label{ color: var(--muted); font-weight: 600 }
+    .bio-value{ font-weight: 600 }
+    .bio-sep{ grid-column: 1/-1; height: 1px; background: rgba(0,0,0,0.06); margin: 4px 0 }
+
+    @media (max-width: 720px){
+      .top{ grid-template-columns: 60px 1fr }
+      .avatar{ width: 60px; height: 60px }
+      .bio-grid{ grid-template-columns: 1fr }
+    }
+
+    /* Floating "Go to Bio Data" button */
+    .goto-bio{
+      position: fixed; right: 20px; bottom: 22px; z-index: 10;
+      background: var(--primary); color: white; border: none; border-radius: 999px; padding: 12px 16px; font-weight: 700; box-shadow: var(--shadow);
+      cursor: pointer; transition: transform .07s ease, background .2s ease;
+    }
+    .goto-bio:hover{ transform: translateY(-1px); background: var(--primary-600) }
+  </style>
+</head>
+<body>
+  <div class="hero-bg" aria-hidden="true"></div>
+  <div class="hero-overlay" aria-hidden="true"></div>
+
+  <div class="container">
+    <header class="profile-card" id="top">
+      <div class="top">
+        <div class="avatar">
+          <img src="mathan.jpg" alt="Profile" />
+        </div>
+        <div>
+          <h1>inderesh.m</h1>
+          <div class="subtitle">BCA Student • Aspirant in Tech & Problem Solving</div>
+          <nav class="pills" aria-label="Sections">
+            <a class="pill" href="#about">About</a>
+            <a class="pill" href="#skills">Skills</a>
+            <a class="pill" href="#education">Education</a>
+            <a class="pill active" href="#biodata" id="bioTab">Bio Data</a>
+            <a class="pill" href="#activities">Activities</a>
+          </nav>
+        </div>
+      </div>
+    </header>
+
+    <section id="about" class="card" aria-labelledby="about-h">
+      <h2 id="about-h">About</h2>
+      <p>Hello! I’m inderesh.m, a curious BCA student who loves turning ideas into clean, usable interfaces and writing logic that actually helps people. I enjoy web development, problem solving, and learning something new every week.</p>
+    </section>
+
+    <section id="skills" class="card" aria-labelledby="skills-h">
+      <h2 id="skills-h">Skills</h2>
+      <ul>
+        <li>HTML5, CSS3, JavaScript (ES6+)</li>
+        <li>Responsive design, accessibility, UI patterns</li>
+        <li>Git & GitHub, VS Code</li>
+      </ul>
+    </section>
+
+    <section id="education" class="card" aria-labelledby="education-h">
+      <h2 id="education-h">Education</h2>
+      <p><strong>BCA</strong> — chikkana goverment arts college</p>
+    </section>
+
+    <section id="biodata" class="card" aria-labelledby="bio-h">
+      <h2 id="bio-h">Bio Data</h2>
+
+      <div class="bio-grid">
+        <div class="bio-label">Name</div>
+        <div class="bio-value">inderesh.m</div>
+
+        <div class="bio-label">Date of Birth</div>
+        <div>15.11.2005</div>
+
+        <div class="bio-sep"></div>
+
+        <div class="bio-label">Address</div>
+        <div>
+          1/253,thirumalai nagar,neruperichal,tiruppur-641666
+          
+        </div>
+
+        <div class="bio-label">Contact Number</div>
+        <div>7904330334</div>
+
+        <div class="bio-sep"></div>
+
+        <div class="bio-label">Email</div>
+        <div><a href="mailto:jananim880@gmail.com">inderesh01@gamil.com</a></div>
+
+        <div class="bio-label">Father's Name</div>
+        <div>myilsamy.c P</div>
+
+        <div class="bio-label">Mother's Name</div>
+        <div>kavitha.m M</div>
+
+        <div class="bio-sep"></div>
+
+        <div class="bio-label">Objective</div>
+        <div><strong>To explore opportunities</strong> where I can apply my creativity and computer knowledge, while continuously learning and contributing to the success of my team and organization.</div>
+      </div>
+    </section>
+
+    <section id="activities" class="card" aria-labelledby="activities-h">
+      <h2 id="activities-h">Activities</h2>
+      <ul>
+        <li>Built mini-projects in HTML/CSS/JS</li>
+        <li>Participated in hackathons and coding challenges</li>
+        <li>Volunteered in college tech club</li>
+      </ul>
+    </section>
+  </div>
+
+  <button class="goto-bio" id="gotoBio" aria-label="Go to Bio Data">Go to Bio Data</button>
+
+  <script>
+    // Highlight the active pill while scrolling
+    const sections = ["about","skills","education","biodata","activities"]; 
+    const pills = Object.fromEntries(sections.map(id => [id, document.querySelector(`a[href="#${id}"]`)]));
+
+    const io = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if(entry.isIntersecting){
+          const id = entry.target.id;
+          Object.values(pills).forEach(el => el && el.classList.remove('active'));
+          pills[id] && pills[id].classList.add('active');
+        }
+      });
+    }, {rootMargin: "-40% 0px -55% 0px", threshold: 0});
+
+    sections.forEach(id => {
+      const el = document.getElementById(id);
+      if(el) io.observe(el);
+    });
+
+    // "Cilk/Click to go the bio data" button
+    document.getElementById('gotoBio').addEventListener('click', () => {
+      document.getElementById('biodata').scrollIntoView({behavior: 'smooth'});
+    });
+
+    // Also make the header Bio Data pill act the same
+    document.getElementById('bioTab').addEventListener('click', (e) => {
+      e.preventDefault();
+      document.getElementById('biodata').scrollIntoView({behavior: 'smooth'});
+    });
+  </script>
+</body>
+</html>
